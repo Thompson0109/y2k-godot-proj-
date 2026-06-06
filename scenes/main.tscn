@@ -58,6 +58,21 @@ shadow_enabled = true
 material_override = SubResource("Mat_concrete")
 mesh = SubResource("PlaneMesh_ground")
 
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground/GroundMesh" unique_id=1480250874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.376015, 0, 0)
+material_override = SubResource("Mat_concrete")
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground/GroundMesh/GroundMesh" unique_id=1831857443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.692356, 0, 49.813946)
+material_override = SubResource("Mat_concrete")
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground/GroundMesh/GroundMesh/GroundMesh" unique_id=884146934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.39331, 0, -0.13778687)
+material_override = SubResource("Mat_concrete")
+mesh = SubResource("PlaneMesh_ground")
+
 [node name="GroundCollision" type="CollisionShape3D" parent="Ground" unique_id=1763422525]
 shape = SubResource("Shape_ground")
 
@@ -77,6 +92,12 @@ shape = SubResource("Shape_unit")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 4, -8, 2.5, -3)
 
 [node name="Mesh" type="MeshInstance3D" parent="Buildings/Building2" unique_id=856617537]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("Mat_building_b")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building2/Mesh" unique_id=1636294365]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999964, 0.1823653, 0, 4.211915)
 material_override = SubResource("Mat_building_b")
 mesh = SubResource("BoxMesh_unit")
 
