@@ -1,15 +1,27 @@
 ; Engine configuration file.
-; Generated for the Y2K Atmosphere pack.
-; If Godot rewrites this on first open, that's normal — your settings persist.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
 config/name="Y2K Project"
 config/description="Atmospheric early-2000s style third-person walker."
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
+
+[dotnet]
+
+project/assembly_name="Y2K Project"
 
 [input]
 
@@ -56,15 +68,9 @@ interact={
 ]
 }
 
-[physics]
-
-common/physics_ticks_per_second=60
-
 [rendering]
 
-renderer/rendering_method="forward_plus"
 anti_aliasing/quality/msaa_3d=1
-anti_aliasing/quality/screen_space_aa=1
 scaling_3d/scale=0.7
-scaling_3d/mode=0
 environment/defaults/default_clear_color=Color(0.3, 0.3, 0.35, 1)
+anti_aliasing/quality/screen_space_aa=1

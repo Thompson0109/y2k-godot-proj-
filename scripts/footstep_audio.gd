@@ -52,7 +52,7 @@ func _ready() -> void:
 	_controller = get_parent()
 	if _controller is Node3D:
 		_last_position = (_controller as Node3D).global_position
-	_space_state = get_world_3d().direct_space_state
+		_space_state = (_controller as Node3D).get_world_3d().direct_space_state
 
 
 func _physics_process(_delta: float) -> void:
