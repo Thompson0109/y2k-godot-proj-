@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://3gkfnukwlknk"]
+
+[ext_resource type="Script" uid="uid://dxj5uu4v8asmo" path="res://scripts/y2k_atmosphere.gd" id="1_atmo"]
+[ext_resource type="Script" uid="uid://dd17lasisf044" path="res://scripts/camera_rig.gd" id="2_cam"]
+[ext_resource type="Script" uid="uid://56nvqa66jk85" path="res://scripts/third_person_controller.gd" id="3_tpc"]
+[ext_resource type="Script" uid="uid://bujhvcn21k0qp" path="res://scripts/footstep_audio.gd" id="4_fs"]
+[ext_resource type="Script" uid="uid://deoixeh3fer3h" path="res://scripts/ambient_audio_zone.gd" id="5_amb"]
+[ext_resource type="Script" uid="uid://cfi4us5rjn4m" path="res://scripts/light_haze.gd" id="6_haze"]
+[ext_resource type="Texture2D" uid="uid://dpmeplqypmbsb" path="res://textures/halo.png" id="7_halo"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_concrete"]
+resource_name = "concrete"
+albedo_color = Color(0.42, 0.4, 0.38, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(50, 50)
+
+[sub_resource type="WorldBoundaryShape3D" id="Shape_ground"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_building_a"]
+albedo_color = Color(0.55, 0.48, 0.42, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_unit"]
+
+[sub_resource type="BoxShape3D" id="Shape_unit"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_building_b"]
+albedo_color = Color(0.42, 0.4, 0.45, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_building_c"]
+albedo_color = Color(0.6, 0.52, 0.4, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_lamp_pole"]
+albedo_color = Color(0.15, 0.13, 0.12, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="Shape_ambient"]
+size = Vector3(60, 30, 60)
+
+[sub_resource type="StandardMaterial3D" id="Mat_player"]
+albedo_color = Color(0.7, 0.45, 0.35, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.35
+height = 1.8
+
+[node name="Main" type="Node3D" unique_id=63503073]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1294276122]
+script = ExtResource("1_atmo")
+sun = NodePath("../Sun")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1549768273]
+transform = Transform3D(0.5, -0.43, 0.75, 0, 0.87, 0.5, -0.87, -0.25, 0.43, 0, 10, 0)
+light_color = Color(1, 0.62, 0.42, 1)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=902373802]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground" unique_id=1655174833]
+material_override = SubResource("Mat_concrete")
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground" unique_id=1763422525]
+shape = SubResource("Shape_ground")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=209872697]
+
+[node name="Building1" type="StaticBody3D" parent="Buildings" unique_id=1472470489]
+transform = Transform3D(4, 0, 0, 0, 7, 0, 0, 0, 5, -8, 3.5, -10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building1" unique_id=1079336999]
+material_override = SubResource("Mat_building_a")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Building1" unique_id=1528340771]
+shape = SubResource("Shape_unit")
+
+[node name="Building2" type="StaticBody3D" parent="Buildings" unique_id=1220094603]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 4, -8, 2.5, -3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building2" unique_id=856617537]
+material_override = SubResource("Mat_building_b")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Building2" unique_id=944736399]
+shape = SubResource("Shape_unit")
+
+[node name="Building3" type="StaticBody3D" parent="Buildings" unique_id=1681160915]
+transform = Transform3D(3, 0, 0, 0, 4, 0, 0, 0, 6, -7.5, 2, 5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building3" unique_id=177770184]
+material_override = SubResource("Mat_building_c")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Building3" unique_id=911949677]
+shape = SubResource("Shape_unit")
+
+[node name="Building4" type="StaticBody3D" parent="Buildings" unique_id=1473608688]
+transform = Transform3D(4, 0, 0, 0, 8, 0, 0, 0, 4, 8, 4, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building4" unique_id=401674024]
+material_override = SubResource("Mat_building_b")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Building4" unique_id=1191624721]
+shape = SubResource("Shape_unit")
+
+[node name="Building5" type="StaticBody3D" parent="Buildings" unique_id=976433336]
+transform = Transform3D(4, 0, 0, 0, 6, 0, 0, 0, 5, 8, 3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building5" unique_id=1186460972]
+material_override = SubResource("Mat_building_a")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Building5" unique_id=691768641]
+shape = SubResource("Shape_unit")
+
+[node name="Building6" type="StaticBody3D" parent="Buildings" unique_id=1602056306]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 8, 2.5, 7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building6" unique_id=1861792836]
+material_override = SubResource("Mat_building_c")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Building6" unique_id=1125069294]
+shape = SubResource("Shape_unit")
+
+[node name="Streetlamps" type="Node3D" parent="." unique_id=1798764948]
+
+[node name="Lamp1" type="Node3D" parent="Streetlamps" unique_id=279240806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -6)
+
+[node name="Pole" type="MeshInstance3D" parent="Streetlamps/Lamp1" unique_id=352238448]
+transform = Transform3D(0.1, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2, 0)
+material_override = SubResource("Mat_lamp_pole")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Light" type="OmniLight3D" parent="Streetlamps/Lamp1" unique_id=1605766906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 4.0
+omni_range = 9.0
+
+[node name="Halo" type="Sprite3D" parent="Streetlamps/Lamp1/Light" unique_id=537198323]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+modulate = Color(1, 0.72, 0.45, 0.85)
+billboard = 1
+texture = ExtResource("7_halo")
+script = ExtResource("6_haze")
+flicker = true
+flicker_amount = 0.18
+
+[node name="Lamp2" type="Node3D" parent="Streetlamps" unique_id=1808099091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+
+[node name="Pole" type="MeshInstance3D" parent="Streetlamps/Lamp2" unique_id=1111952904]
+transform = Transform3D(0.1, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2, 0)
+material_override = SubResource("Mat_lamp_pole")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Light" type="OmniLight3D" parent="Streetlamps/Lamp2" unique_id=989713437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 4.0
+omni_range = 9.0
+
+[node name="Halo" type="Sprite3D" parent="Streetlamps/Lamp2/Light" unique_id=1452755125]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+modulate = Color(1, 0.72, 0.45, 0.85)
+billboard = 1
+texture = ExtResource("7_halo")
+script = ExtResource("6_haze")
+
+[node name="Lamp3" type="Node3D" parent="Streetlamps" unique_id=1107445069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
+
+[node name="Pole" type="MeshInstance3D" parent="Streetlamps/Lamp3" unique_id=1385121277]
+transform = Transform3D(0.1, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2, 0)
+material_override = SubResource("Mat_lamp_pole")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Light" type="OmniLight3D" parent="Streetlamps/Lamp3" unique_id=1553307712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 4.0
+omni_range = 9.0
+
+[node name="Halo" type="Sprite3D" parent="Streetlamps/Lamp3/Light" unique_id=878020549]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+modulate = Color(1, 0.72, 0.45, 0.85)
+billboard = 1
+texture = ExtResource("7_halo")
+script = ExtResource("6_haze")
+
+[node name="AmbientZone" type="Area3D" parent="." unique_id=551145576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("5_amb")
+target_volume = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AmbientZone" unique_id=642821430]
+shape = SubResource("Shape_ambient")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=525095468 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("3_tpc")
+camera_rig = NodePath("../CameraRig")
+
+[node name="Mesh" type="MeshInstance3D" parent="Player" unique_id=1133744986]
+material_override = SubResource("Mat_player")
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="Collision" type="CollisionShape3D" parent="Player" unique_id=1582688629]
+shape = SubResource("CapsuleShape_player")
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="Player" unique_id=2093237757]
+
+[node name="FootstepAudio" type="Node" parent="Player" unique_id=1998118501]
+script = ExtResource("4_fs")
+audio_player = NodePath("../FootstepPlayer")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1503379501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("2_cam")
+target = NodePath("../Player")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=950913087]
+spring_length = 4.2
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=746275964]
+current = true
+fov = 70.0

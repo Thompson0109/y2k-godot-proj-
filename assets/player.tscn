@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bvryxkw6cgx5"]
+
+[ext_resource type="Script" uid="uid://56nvqa66jk85" path="res://scripts/third_person_controller.gd" id="1_3mip4"]
+[ext_resource type="Script" uid="uid://bujhvcn21k0qp" path="res://scripts/footstep_audio.gd" id="2_insbl"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_player"]
+albedo_color = Color(0.7, 0.45, 0.35, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.35
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1637940728 groups=["player"]]
+script = ExtResource("1_3mip4")
+camera_rig = NodePath("../CameraRig")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=198391836]
+material_override = SubResource("Mat_player")
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=371784336]
+shape = SubResource("CapsuleShape_player")
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1731564578]
+
+[node name="FootstepAudio" type="Node" parent="." unique_id=1496696980]
+script = ExtResource("2_insbl")
+audio_player = NodePath("../FootstepPlayer")
