@@ -23,6 +23,10 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 
 project/assembly_name="Y2K Project"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+
 [input]
 
 move_forward={

@@ -1,0 +1,1919 @@
+[gd_scene format=3 uid="uid://bednl7q2a0vlo"]
+
+[ext_resource type="Script" uid="uid://dbubyahrxdfmj" path="res://scripts/ambient_audio_zone.gd" id="amb"]
+[ext_resource type="Script" uid="uid://cyenv2t8gk4mp" path="res://scripts/y2k_atmosphere.gd" id="atmo"]
+[ext_resource type="AudioStream" uid="uid://02jvy5u4tikp" path="res://audio/ambient_city_hum.wav" id="a_amb"]
+[ext_resource type="AudioStream" uid="uid://bg0t0h0eu0ovy" path="res://audio/neon_buzz.wav" id="a_buzz"]
+[ext_resource type="Script" uid="uid://c4vejof1m8w47" path="res://scripts/camera_rig.gd" id="cam"]
+[ext_resource type="Script" uid="uid://ck3gbd01182ii" path="res://scripts/light_haze.gd" id="haze"]
+[ext_resource type="PackedScene" uid="uid://3gnqf6mbyvnk" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Shader" uid="uid://clirq7s0t6eyh" path="res://shaders/graphic_novel.gdshader" id="shader"]
+[ext_resource type="Texture2D" uid="uid://ctdfw7o50efv1" path="res://textures/tex_facade_albedo.png" id="t_fac"]
+[ext_resource type="Texture2D" uid="uid://c1bdbnmvtuly3" path="res://textures/tex_facade_emission.png" id="t_fac_e"]
+[ext_resource type="Texture2D" uid="uid://ddyrpqypgu2p4" path="res://textures/halo.png" id="t_halo"]
+[ext_resource type="Texture2D" uid="uid://cwcfbkrflo35i" path="res://textures/tex_shutter.png" id="t_shut"]
+
+[sub_resource type="StandardMaterial3D" id="m_asphalt"]
+metallic = 0.1
+roughness = 0.45
+uv1_scale = Vector3(8, 12, 1)
+
+[sub_resource type="BoxMesh" id="box"]
+
+[sub_resource type="BoxShape3D" id="boxcol"]
+
+[sub_resource type="StandardMaterial3D" id="m_curb"]
+albedo_color = Color(0.13, 0.16, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1s0ii"]
+albedo_texture = ExtResource("t_fac_e")
+
+[sub_resource type="StandardMaterial3D" id="m_concrete"]
+roughness = 0.92
+uv1_scale = Vector3(2, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="m_shutter"]
+roughness = 0.8
+uv1_scale = Vector3(3, 1, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x55if"]
+albedo_texture = ExtResource("t_fac_e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aj7dj"]
+albedo_texture = ExtResource("t_fac_e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7yhmt"]
+albedo_texture = ExtResource("t_fac_e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vt28s"]
+albedo_texture = ExtResource("t_shut")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tqcs"]
+albedo_texture = ExtResource("t_fac_e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u43xi"]
+albedo_texture = ExtResource("t_fac")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmton"]
+albedo_texture = ExtResource("t_fac")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0keg"]
+albedo_texture = ExtResource("t_fac")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2dlk"]
+albedo_texture = ExtResource("t_fac")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrfjm"]
+albedo_texture = ExtResource("t_fac")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_217jr"]
+albedo_texture = ExtResource("t_fac")
+
+[sub_resource type="StandardMaterial3D" id="m_facade"]
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.6
+uv1_scale = Vector3(2, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="neon_cyan"]
+albedo_color = Color(0.15, 0.85, 0.95, 1)
+emission_enabled = true
+emission = Color(0.15, 0.85, 0.95, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="StandardMaterial3D" id="m_metal"]
+albedo_color = Color(0.09, 0.1, 0.12, 1)
+metallic = 0.3
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="bulb"]
+albedo_color = Color(1, 0.8, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.78, 0.45, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="StandardMaterial3D" id="neon_amber"]
+albedo_color = Color(1, 0.55, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.12, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="StandardMaterial3D" id="neon_magenta"]
+albedo_color = Color(0.95, 0.25, 0.6, 1)
+emission_enabled = true
+emission = Color(0.95, 0.25, 0.6, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="BoxShape3D" id="amb_shape"]
+size = Vector3(40, 30, 200)
+
+[sub_resource type="ShaderMaterial" id="postmat"]
+render_priority = 100
+shader = ExtResource("shader")
+shader_parameter/outline_color = Color(0.01, 0.02, 0.03, 1)
+shader_parameter/thickness = 1.3
+shader_parameter/depth_sensitivity = 26.0
+shader_parameter/luma_sensitivity = 2.6
+shader_parameter/color_bands = 7.0
+shader_parameter/band_mix = 0.4
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(2, 2)
+
+[node name="Alley" type="Node3D" unique_id=463648393]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=293800245]
+script = ExtResource("atmo")
+preset = 3
+sun = NodePath("../Moon")
+render_scale = 0.8
+
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=1701653062]
+transform = Transform3D(0.41905817, -0.35037985, 0.8376301, 0, 0.9225414, 0.38589814, -0.9079594, -0.16171376, 0.38659847, -2.8555272, 20, -7.1824093)
+light_color = Color(0.55, 0.7, 0.95, 1)
+light_energy = 3.7
+shadow_enabled = true
+
+[node name="Street" type="Node3D" parent="." unique_id=191788928]
+
+[node name="Road" type="StaticBody3D" parent="Street" unique_id=1326696781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 90)
+
+[node name="Mesh" type="MeshInstance3D" parent="Street/Road" unique_id=516612887]
+transform = Transform3D(8, 0, 0, 0, 0.1, 0, 0, 0, 180, 0, 0, 0)
+material_override = SubResource("m_asphalt")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Street/Road" unique_id=173125871]
+transform = Transform3D(8, 0, 0, 0, 0.1, 0, 0, 0, 180, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="SidewalkL" type="StaticBody3D" parent="Street" unique_id=860689528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.08, 90)
+
+[node name="Mesh" type="MeshInstance3D" parent="Street/SidewalkL" unique_id=659248847]
+transform = Transform3D(3, 0, 0, 0, 0.16, 0, 0, 0, 180, 0, 0, 0)
+material_override = SubResource("m_curb")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Street/SidewalkL" unique_id=44457047]
+transform = Transform3D(3, 0, 0, 0, 0.16, 0, 0, 0, 180, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="SidewalkR" type="StaticBody3D" parent="Street" unique_id=689814574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.08, 90)
+
+[node name="Mesh" type="MeshInstance3D" parent="Street/SidewalkR" unique_id=1875564409]
+transform = Transform3D(3, 0, 0, 0, 0.16, 0, 0, 0, 180, 0, 0, 0)
+material_override = SubResource("m_curb")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Street/SidewalkR" unique_id=446165453]
+transform = Transform3D(3, 0, 0, 0, 0.16, 0, 0, 0, 180, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=914105773]
+
+[node name="Building1" type="StaticBody3D" parent="Buildings" unique_id=1391700334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.747424, 12, 5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building1" unique_id=399116613]
+transform = Transform3D(7.4948483, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_1s0ii")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building1" unique_id=260768685]
+transform = Transform3D(7.4948483, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building1_top" type="MeshInstance3D" parent="Buildings" unique_id=77389090]
+transform = Transform3D(5.8948483, 0, 0, 0, 4.125028, 0, 0, 0, 8, -11.3474245, 26.062513, 5)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building1_shutter" type="MeshInstance3D" parent="Buildings" unique_id=768986566]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 5)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building2" type="StaticBody3D" parent="Buildings" unique_id=1913649768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.764918, 9, 5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building2" unique_id=236533278]
+transform = Transform3D(9.529836, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_x55if")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building2" unique_id=1466365538]
+transform = Transform3D(9.529836, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building2_shutter" type="MeshInstance3D" parent="Buildings" unique_id=669331485]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 5)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building3" type="StaticBody3D" parent="Buildings" unique_id=2004158849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.268684, 10.5, 15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building3" unique_id=1141945452]
+transform = Transform3D(8.537369, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_aj7dj")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building3" unique_id=2017931492]
+transform = Transform3D(8.537369, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building3_top" type="MeshInstance3D" parent="Buildings" unique_id=174962991]
+transform = Transform3D(6.937369, 0, 0, 0, 6.153614, 0, 0, 0, 8, -11.868685, 24.076807, 15)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building3_shutter" type="MeshInstance3D" parent="Buildings" unique_id=318557044]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 15)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building4" type="StaticBody3D" parent="Buildings" unique_id=80600537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.521182, 10.5, 15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building4" unique_id=2029191796]
+transform = Transform3D(7.042364, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_7yhmt")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building4" unique_id=951676867]
+transform = Transform3D(7.042364, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building4_top" type="MeshInstance3D" parent="Buildings" unique_id=908982629]
+transform = Transform3D(5.442364, 0, 0, 0, 3.5796883, 0, 0, 0, 8, 11.121182, 22.789845, 15)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building4_shutter" type="MeshInstance3D" parent="Buildings" unique_id=2134366403]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 15)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building5" type="StaticBody3D" parent="Buildings" unique_id=500337797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.62698, 6, 25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building5" unique_id=2145414173]
+transform = Transform3D(9.253961, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_vt28s")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building5" unique_id=1411013182]
+transform = Transform3D(9.253961, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building5_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1700911098]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 25)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building6" type="StaticBody3D" parent="Buildings" unique_id=987029330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.540877, 9, 25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building6" unique_id=437054241]
+transform = Transform3D(9.081756, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0tqcs")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building6" unique_id=1318926367]
+transform = Transform3D(9.081756, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building6_shutter" type="MeshInstance3D" parent="Buildings" unique_id=61502485]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 25)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building7" type="StaticBody3D" parent="Buildings" unique_id=1631319142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.608031, 9, 35)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building7" unique_id=2112543594]
+transform = Transform3D(9.2160635, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_u43xi")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building7" unique_id=611886239]
+transform = Transform3D(9.2160635, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building7_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1997939664]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 35)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building8" type="StaticBody3D" parent="Buildings" unique_id=1895605669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5511055, 7.5, 35)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building8" unique_id=1009720784]
+transform = Transform3D(7.10221, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_nmton")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building8" unique_id=563725325]
+transform = Transform3D(7.10221, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building8_top" type="MeshInstance3D" parent="Buildings" unique_id=2125041984]
+transform = Transform3D(5.50221, 0, 0, 0, 5.7756615, 0, 0, 0, 8, 11.151105, 17.88783, 35)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building8_shutter" type="MeshInstance3D" parent="Buildings" unique_id=336422010]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 35)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building9" type="StaticBody3D" parent="Buildings" unique_id=1405439466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.473225, 7.5, 45)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building9" unique_id=757460193]
+transform = Transform3D(8.946448, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_m0keg")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building9" unique_id=1432252315]
+transform = Transform3D(8.946448, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building9_top" type="MeshInstance3D" parent="Buildings" unique_id=715603953]
+transform = Transform3D(7.3464484, 0, 0, 0, 5.964087, 0, 0, 0, 8, -12.073224, 17.982044, 45)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building9_shutter" type="MeshInstance3D" parent="Buildings" unique_id=604551978]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 45)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building10" type="StaticBody3D" parent="Buildings" unique_id=2030175491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.632696, 4.5, 45)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building10" unique_id=1141531213]
+transform = Transform3D(7.265392, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_o2dlk")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building10" unique_id=1778813864]
+transform = Transform3D(7.265392, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building10_shutter" type="MeshInstance3D" parent="Buildings" unique_id=692793258]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 45)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building11" type="StaticBody3D" parent="Buildings" unique_id=1178530643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.179691, 10.5, 55)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building11" unique_id=1154351401]
+transform = Transform3D(8.359383, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_vrfjm")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building11" unique_id=1357561591]
+transform = Transform3D(8.359383, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building11_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1943735401]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 55)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building12" type="StaticBody3D" parent="Buildings" unique_id=45571350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.102015, 6, 55)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building12" unique_id=1562147316]
+transform = Transform3D(8.20403, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_217jr")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building12" unique_id=2050820916]
+transform = Transform3D(8.20403, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building12_shutter" type="MeshInstance3D" parent="Buildings" unique_id=427773192]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 55)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building13" type="StaticBody3D" parent="Buildings" unique_id=1677676015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.780363, 4.5, 65)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building13" unique_id=301891040]
+transform = Transform3D(7.560726, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building13" unique_id=452506101]
+transform = Transform3D(7.560726, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building13_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1634037562]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 65)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building14" type="StaticBody3D" parent="Buildings" unique_id=1163303622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.204913, 6, 65)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building14" unique_id=1109321387]
+transform = Transform3D(8.409826, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building14" unique_id=1845020184]
+transform = Transform3D(8.409826, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building14_shutter" type="MeshInstance3D" parent="Buildings" unique_id=620615900]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 65)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building15" type="StaticBody3D" parent="Buildings" unique_id=1616384753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.611935, 6, 75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building15" unique_id=916700037]
+transform = Transform3D(7.22387, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building15" unique_id=219145319]
+transform = Transform3D(7.22387, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building15_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1960231199]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 75)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building16" type="StaticBody3D" parent="Buildings" unique_id=1708719039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.812843, 12, 75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building16" unique_id=829689398]
+transform = Transform3D(7.6256866, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building16" unique_id=238537603]
+transform = Transform3D(7.6256866, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building16_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1112785802]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 75)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building17" type="StaticBody3D" parent="Buildings" unique_id=1254242582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.644189, 10.5, 85)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building17" unique_id=222658032]
+transform = Transform3D(9.288378, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building17" unique_id=783078189]
+transform = Transform3D(9.288378, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building17_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1634925978]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 85)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building18" type="StaticBody3D" parent="Buildings" unique_id=1160915832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.60639, 10.5, 85)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building18" unique_id=2064903192]
+transform = Transform3D(7.2127805, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building18" unique_id=1055587537]
+transform = Transform3D(7.2127805, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building18_top" type="MeshInstance3D" parent="Buildings" unique_id=196556330]
+transform = Transform3D(5.6127806, 0, 0, 0, 6.3080726, 0, 0, 0, 8, 11.20639, 24.154036, 85)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building18_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1397731057]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 85)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building19" type="StaticBody3D" parent="Buildings" unique_id=1133985391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.80162, 6, 95)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building19" unique_id=1742639106]
+transform = Transform3D(7.603238, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building19" unique_id=558436099]
+transform = Transform3D(7.603238, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building19_shutter" type="MeshInstance3D" parent="Buildings" unique_id=756734185]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 95)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building20" type="StaticBody3D" parent="Buildings" unique_id=2020221638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.83134, 9, 95)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building20" unique_id=1641397740]
+transform = Transform3D(9.662679, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building20" unique_id=1253638558]
+transform = Transform3D(9.662679, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building20_top" type="MeshInstance3D" parent="Buildings" unique_id=1214070367]
+transform = Transform3D(8.062679, 0, 0, 0, 6.818033, 0, 0, 0, 8, 12.431339, 21.409018, 95)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building20_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1566119837]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 95)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building21" type="StaticBody3D" parent="Buildings" unique_id=277753046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.252159, 7.5, 105)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building21" unique_id=2130064035]
+transform = Transform3D(8.504317, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building21" unique_id=1288306862]
+transform = Transform3D(8.504317, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building21_shutter" type="MeshInstance3D" parent="Buildings" unique_id=528518546]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 105)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building22" type="StaticBody3D" parent="Buildings" unique_id=1009370125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.07989, 4.5, 105)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building22" unique_id=1490812554]
+transform = Transform3D(8.15978, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building22" unique_id=810149906]
+transform = Transform3D(8.15978, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building22_shutter" type="MeshInstance3D" parent="Buildings" unique_id=210531839]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 105)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building23" type="StaticBody3D" parent="Buildings" unique_id=1191771611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.751181, 6, 115)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building23" unique_id=1468691485]
+transform = Transform3D(9.502362, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building23" unique_id=490360953]
+transform = Transform3D(9.502362, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building23_shutter" type="MeshInstance3D" parent="Buildings" unique_id=216905419]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 115)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building24" type="StaticBody3D" parent="Buildings" unique_id=2102228575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.577139, 9, 115)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building24" unique_id=2054650183]
+transform = Transform3D(9.154278, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building24" unique_id=980634282]
+transform = Transform3D(9.154278, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building24_top" type="MeshInstance3D" parent="Buildings" unique_id=61710308]
+transform = Transform3D(7.554278, 0, 0, 0, 3.2804666, 0, 0, 0, 8, 12.177139, 19.640234, 115)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building24_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1603321619]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 115)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building25" type="StaticBody3D" parent="Buildings" unique_id=7447785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.399067, 10.5, 125)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building25" unique_id=968510239]
+transform = Transform3D(8.798134, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building25" unique_id=730657695]
+transform = Transform3D(8.798134, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building25_top" type="MeshInstance3D" parent="Buildings" unique_id=1422786769]
+transform = Transform3D(7.198134, 0, 0, 0, 5.4356055, 0, 0, 0, 8, -11.999067, 23.717802, 125)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building25_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1353886009]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 125)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building26" type="StaticBody3D" parent="Buildings" unique_id=1879343691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.33473, 10.5, 125)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building26" unique_id=217764139]
+transform = Transform3D(8.669461, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building26" unique_id=1721789599]
+transform = Transform3D(8.669461, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building26_top" type="MeshInstance3D" parent="Buildings" unique_id=97682820]
+transform = Transform3D(7.069461, 0, 0, 0, 5.678705, 0, 0, 0, 8, 11.934731, 23.839352, 125)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building26_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1427779947]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 125)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building27" type="StaticBody3D" parent="Buildings" unique_id=619203457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.439746, 7.5, 135)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building27" unique_id=1322449286]
+transform = Transform3D(8.879491, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building27" unique_id=393777025]
+transform = Transform3D(8.879491, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building27_top" type="MeshInstance3D" parent="Buildings" unique_id=1991501315]
+transform = Transform3D(7.2794914, 0, 0, 0, 5.388946, 0, 0, 0, 8, -12.039745, 17.694473, 135)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building27_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1331747843]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 135)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building28" type="StaticBody3D" parent="Buildings" unique_id=1896799087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.959921, 4.5, 135)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building28" unique_id=776481458]
+transform = Transform3D(7.919842, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building28" unique_id=254817363]
+transform = Transform3D(7.919842, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building28_shutter" type="MeshInstance3D" parent="Buildings" unique_id=693635546]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 135)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building29" type="StaticBody3D" parent="Buildings" unique_id=213767708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.753038, 6, 145)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building29" unique_id=1684790215]
+transform = Transform3D(7.5060773, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building29" unique_id=782839001]
+transform = Transform3D(7.5060773, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building29_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1544060586]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 145)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building30" type="StaticBody3D" parent="Buildings" unique_id=1108810951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.665528, 7.5, 145)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building30" unique_id=1712721065]
+transform = Transform3D(9.331056, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building30" unique_id=1039888337]
+transform = Transform3D(9.331056, 0, 0, 0, 15, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building30_top" type="MeshInstance3D" parent="Buildings" unique_id=1493933411]
+transform = Transform3D(7.7310557, 0, 0, 0, 3.1467896, 0, 0, 0, 8, 12.265528, 16.573395, 145)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building30_shutter" type="MeshInstance3D" parent="Buildings" unique_id=168467082]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 145)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building31" type="StaticBody3D" parent="Buildings" unique_id=1662345057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.279494, 12, 155)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building31" unique_id=134417165]
+transform = Transform3D(8.558989, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building31" unique_id=339750053]
+transform = Transform3D(8.558989, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building31_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1757561047]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 155)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building32" type="StaticBody3D" parent="Buildings" unique_id=645209257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.110522, 6, 155)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building32" unique_id=1231847989]
+transform = Transform3D(8.221044, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building32" unique_id=2036938071]
+transform = Transform3D(8.221044, 0, 0, 0, 12, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building32_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1509499488]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 155)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building33" type="StaticBody3D" parent="Buildings" unique_id=1776470581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.942144, 10.5, 165)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building33" unique_id=2050441649]
+transform = Transform3D(9.88429, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building33" unique_id=1275981635]
+transform = Transform3D(9.88429, 0, 0, 0, 21, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building33_top" type="MeshInstance3D" parent="Buildings" unique_id=735514877]
+transform = Transform3D(8.284289, 0, 0, 0, 4.386438, 0, 0, 0, 8, -12.542145, 23.193218, 165)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building33_shutter" type="MeshInstance3D" parent="Buildings" unique_id=2005762243]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 165)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building34" type="StaticBody3D" parent="Buildings" unique_id=904943832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.259201, 12, 165)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building34" unique_id=433649612]
+transform = Transform3D(8.518402, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building34" unique_id=363473998]
+transform = Transform3D(8.518402, 0, 0, 0, 24, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building34_top" type="MeshInstance3D" parent="Buildings" unique_id=242655420]
+transform = Transform3D(6.9184017, 0, 0, 0, 6.5045786, 0, 0, 0, 8, 11.8592005, 27.252289, 165)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Building34_shutter" type="MeshInstance3D" parent="Buildings" unique_id=581107410]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 165)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building35" type="StaticBody3D" parent="Buildings" unique_id=725658810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.743439, 4.5, 175)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building35" unique_id=2098829552]
+transform = Transform3D(7.486878, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building35" unique_id=986626710]
+transform = Transform3D(7.486878, 0, 0, 0, 9, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building35_shutter" type="MeshInstance3D" parent="Buildings" unique_id=1251985972]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, -7.08, 1.4, 175)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="Building36" type="StaticBody3D" parent="Buildings" unique_id=2074317464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15885, 9, 175)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building36" unique_id=320258729]
+transform = Transform3D(8.3177, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+material_override = SubResource("m_facade")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="Buildings/Building36" unique_id=793112129]
+transform = Transform3D(8.3177, 0, 0, 0, 18, 0, 0, 0, 9.6, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Building36_shutter" type="MeshInstance3D" parent="Buildings" unique_id=270998201]
+transform = Transform3D(0.16, 0, 0, 0, 2.6, 0, 0, 0, 8.4, 7.08, 1.4, 175)
+material_override = SubResource("m_shutter")
+mesh = SubResource("box")
+
+[node name="RoadStructures" type="Node3D" parent="." unique_id=1641257356]
+
+[node name="Kiosk1" type="StaticBody3D" parent="RoadStructures" unique_id=1661171075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 40)
+
+[node name="Mesh" type="MeshInstance3D" parent="RoadStructures/Kiosk1" unique_id=496974566]
+transform = Transform3D(3, 0, 0, 0, 2.8, 0, 0, 0, 3, 0, 0, 0)
+material_override = SubResource("m_concrete")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="RoadStructures/Kiosk1" unique_id=2025802942]
+transform = Transform3D(3, 0, 0, 0, 2.8, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Kiosk1_sign" type="MeshInstance3D" parent="RoadStructures" unique_id=2006902246]
+transform = Transform3D(2.2, 0, 0, 0, 0.5, 0, 0, 0, 0.2, 0, 3.2, 40)
+material_override = SubResource("neon_cyan")
+mesh = SubResource("box")
+
+[node name="Planter" type="StaticBody3D" parent="RoadStructures" unique_id=1781127189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.4, 95)
+
+[node name="Mesh" type="MeshInstance3D" parent="RoadStructures/Planter" unique_id=1770668224]
+transform = Transform3D(2, 0, 0, 0, 0.8, 0, 0, 0, 2, 0, 0, 0)
+material_override = SubResource("m_curb")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="RoadStructures/Planter" unique_id=203356421]
+transform = Transform3D(2, 0, 0, 0, 0.8, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="Barrier" type="StaticBody3D" parent="RoadStructures" unique_id=522606238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 130)
+
+[node name="Mesh" type="MeshInstance3D" parent="RoadStructures/Barrier" unique_id=1392244227]
+transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Col" type="CollisionShape3D" parent="RoadStructures/Barrier" unique_id=1741896961]
+transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0)
+shape = SubResource("boxcol")
+
+[node name="StreetLamps" type="Node3D" parent="." unique_id=325569553]
+
+[node name="Lamp1" type="Node3D" parent="StreetLamps" unique_id=162841416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 7)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp1" unique_id=1738824753]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp1" unique_id=559889357]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp1" unique_id=1707039267]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp1/Bulb" unique_id=1208327327]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp1" unique_id=1233901459]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp2" type="Node3D" parent="StreetLamps" unique_id=746052051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 7)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp2" unique_id=894125494]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp2" unique_id=1753233034]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp2" unique_id=930308498]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp2/Bulb" unique_id=242747427]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp2" unique_id=1434281119]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp3" type="Node3D" parent="StreetLamps" unique_id=1086153729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 21)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp3" unique_id=825907072]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp3" unique_id=886189395]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp3" unique_id=891566422]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp3/Bulb" unique_id=190856767]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp3" unique_id=1598825147]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp4" type="Node3D" parent="StreetLamps" unique_id=1788800004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 21)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp4" unique_id=2082716095]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp4" unique_id=1758239442]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp4" unique_id=435869635]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp4/Bulb" unique_id=944662904]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp4" unique_id=1230732603]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp5" type="Node3D" parent="StreetLamps" unique_id=540214177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 35)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp5" unique_id=1355317099]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp5" unique_id=865019849]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp5" unique_id=652104102]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp5/Bulb" unique_id=1855949862]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp5" unique_id=282826504]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp6" type="Node3D" parent="StreetLamps" unique_id=1651561911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 35)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp6" unique_id=1075899327]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp6" unique_id=121656821]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp6" unique_id=1220144547]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp6/Bulb" unique_id=1971494500]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp6" unique_id=254216051]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp7" type="Node3D" parent="StreetLamps" unique_id=1711346823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 49)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp7" unique_id=1827659554]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp7" unique_id=576247889]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp7" unique_id=259477426]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp7/Bulb" unique_id=1244131318]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp7" unique_id=588131468]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp8" type="Node3D" parent="StreetLamps" unique_id=1155562806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 49)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp8" unique_id=1617451077]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp8" unique_id=513940339]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp8" unique_id=950385409]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp8/Bulb" unique_id=1979328930]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp8" unique_id=833563898]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp9" type="Node3D" parent="StreetLamps" unique_id=2027069087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 63)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp9" unique_id=1548182651]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp9" unique_id=75412089]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp9" unique_id=115293514]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp9/Bulb" unique_id=1731954482]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp9" unique_id=753926208]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp10" type="Node3D" parent="StreetLamps" unique_id=1565859670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 63)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp10" unique_id=336648618]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp10" unique_id=939112350]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp10" unique_id=2120790971]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp10/Bulb" unique_id=369206752]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp10" unique_id=881148984]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp11" type="Node3D" parent="StreetLamps" unique_id=132578036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 77)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp11" unique_id=1752285889]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp11" unique_id=383803966]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp11" unique_id=2052264630]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp11/Bulb" unique_id=1367459450]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp11" unique_id=1909848394]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp12" type="Node3D" parent="StreetLamps" unique_id=1827607544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 77)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp12" unique_id=601813186]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp12" unique_id=4936165]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp12" unique_id=516486478]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp12/Bulb" unique_id=1621820066]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp12" unique_id=475316140]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp13" type="Node3D" parent="StreetLamps" unique_id=14642670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 91)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp13" unique_id=152219346]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp13" unique_id=2051824326]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp13" unique_id=922887181]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp13/Bulb" unique_id=1534894036]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp13" unique_id=659082011]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp14" type="Node3D" parent="StreetLamps" unique_id=1470655830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 91)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp14" unique_id=441880564]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp14" unique_id=1954727165]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp14" unique_id=566684510]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp14/Bulb" unique_id=1131804998]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp14" unique_id=1056723374]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp15" type="Node3D" parent="StreetLamps" unique_id=290142205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 105)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp15" unique_id=596853519]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp15" unique_id=270445037]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp15" unique_id=2031081150]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp15/Bulb" unique_id=1606873467]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp15" unique_id=176501422]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp16" type="Node3D" parent="StreetLamps" unique_id=284943304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 105)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp16" unique_id=1762394798]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp16" unique_id=2061781033]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp16" unique_id=767570663]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp16/Bulb" unique_id=305773715]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp16" unique_id=420479327]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp17" type="Node3D" parent="StreetLamps" unique_id=1629634650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 119)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp17" unique_id=941458964]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp17" unique_id=1868836709]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp17" unique_id=1519746010]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp17/Bulb" unique_id=2075577237]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp17" unique_id=1360035548]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp18" type="Node3D" parent="StreetLamps" unique_id=266312049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 119)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp18" unique_id=1990342037]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp18" unique_id=732042701]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp18" unique_id=165744515]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp18/Bulb" unique_id=1046973865]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp18" unique_id=1769154915]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp19" type="Node3D" parent="StreetLamps" unique_id=692671063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 133)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp19" unique_id=1954121770]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp19" unique_id=1848913336]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp19" unique_id=1937889577]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp19/Bulb" unique_id=299764801]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp19" unique_id=1145324270]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp20" type="Node3D" parent="StreetLamps" unique_id=958759038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 133)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp20" unique_id=548543669]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp20" unique_id=4812230]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp20" unique_id=1261825689]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp20/Bulb" unique_id=1446131001]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp20" unique_id=1994167822]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp21" type="Node3D" parent="StreetLamps" unique_id=1330132729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 147)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp21" unique_id=1770462111]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp21" unique_id=1099023071]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp21" unique_id=366282756]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp21/Bulb" unique_id=1048142370]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp21" unique_id=1941388950]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp22" type="Node3D" parent="StreetLamps" unique_id=1492928009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 147)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp22" unique_id=1275358245]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp22" unique_id=1850335230]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp22" unique_id=956932185]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp22/Bulb" unique_id=1216871953]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp22" unique_id=1861654336]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp23" type="Node3D" parent="StreetLamps" unique_id=1682574113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 161)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp23" unique_id=1246174790]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp23" unique_id=481293963]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp23" unique_id=574217740]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp23/Bulb" unique_id=2083891905]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp23" unique_id=1321958017]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, 1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="Lamp24" type="Node3D" parent="StreetLamps" unique_id=1758492163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 161)
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamps/Lamp24" unique_id=759601930]
+transform = Transform3D(0.12, 0, 0, 0, 5, 0, 0, 0, 0.12, 0, 2.5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="StreetLamps/Lamp24" unique_id=1644012835]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7, 5, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Bulb" type="MeshInstance3D" parent="StreetLamps/Lamp24" unique_id=1260965083]
+transform = Transform3D(0.3, 0, 0, 0, 0.18, 0, 0, 0, 0.3, -1.3, 4.9, 0)
+material_override = SubResource("bulb")
+mesh = SubResource("box")
+
+[node name="Halo" type="Sprite3D" parent="StreetLamps/Lamp24/Bulb" unique_id=390923931]
+modulate = Color(1, 0.8, 0.5, 0.7)
+billboard = 1
+texture = ExtResource("t_halo")
+script = ExtResource("haze")
+
+[node name="Spot" type="SpotLight3D" parent="StreetLamps/Lamp24" unique_id=612703626]
+transform = Transform3D(1, 0, 0, 0, -0.05, 1, 0, -1, -0.05, -1.3, 4.8, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 6.0
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 42.0
+
+[node name="NeonSigns" type="Node3D" parent="." unique_id=1321097122]
+
+[node name="Sign0" type="Node3D" parent="NeonSigns" unique_id=352319612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6, 18)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign0" unique_id=613578333]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_amber")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign0" unique_id=1662165636]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, -0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign0" unique_id=477538501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+light_color = Color(1, 0.55, 0.12, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Buzz" type="AudioStreamPlayer3D" parent="NeonSigns/Sign0" unique_id=1237558237]
+stream = ExtResource("a_buzz")
+volume_db = -14.0
+unit_size = 4.0
+autoplay = true
+max_distance = 12.0
+
+[node name="Sign1" type="Node3D" parent="NeonSigns" unique_id=1597698666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 8, 33)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign1" unique_id=1123964502]
+transform = Transform3D(0.18, 0, 0, 0, 0.9, 0, 0, 0, 2.2, 0, 0, 0)
+material_override = SubResource("neon_cyan")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign1" unique_id=390293082]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign1" unique_id=352615800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0)
+light_color = Color(0.15, 0.85, 0.95, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Buzz" type="AudioStreamPlayer3D" parent="NeonSigns/Sign1" unique_id=278041892]
+stream = ExtResource("a_buzz")
+volume_db = -14.0
+unit_size = 4.0
+autoplay = true
+max_distance = 12.0
+
+[node name="Sign2" type="Node3D" parent="NeonSigns" unique_id=978042708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 5, 52)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign2" unique_id=2057230747]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_magenta")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign2" unique_id=1238165918]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, -0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign2" unique_id=545465080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+light_color = Color(0.95, 0.25, 0.6, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Sign3" type="Node3D" parent="NeonSigns" unique_id=1190402862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 10, 70)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign3" unique_id=1185036730]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_amber")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign3" unique_id=1133253420]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign3" unique_id=394913514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0)
+light_color = Color(1, 0.55, 0.12, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Sign4" type="Node3D" parent="NeonSigns" unique_id=955426569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 7, 88)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign4" unique_id=719218512]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_cyan")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign4" unique_id=399751867]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, -0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign4" unique_id=297753971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+light_color = Color(0.15, 0.85, 0.95, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Buzz" type="AudioStreamPlayer3D" parent="NeonSigns/Sign4" unique_id=1077203213]
+stream = ExtResource("a_buzz")
+volume_db = -14.0
+unit_size = 4.0
+autoplay = true
+max_distance = 12.0
+
+[node name="Sign5" type="Node3D" parent="NeonSigns" unique_id=1186434390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 112)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign5" unique_id=1667918783]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_amber")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign5" unique_id=1070503604]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign5" unique_id=506688728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0)
+light_color = Color(1, 0.55, 0.12, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Sign6" type="Node3D" parent="NeonSigns" unique_id=872158081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 9, 134)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign6" unique_id=573083539]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_magenta")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign6" unique_id=1374722729]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, -0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign6" unique_id=973650642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+light_color = Color(0.95, 0.25, 0.6, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Sign7" type="Node3D" parent="NeonSigns" unique_id=13099991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7, 158)
+
+[node name="Panel" type="MeshInstance3D" parent="NeonSigns/Sign7" unique_id=849437051]
+transform = Transform3D(0.18, 0, 0, 0, 2.4, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("neon_cyan")
+mesh = SubResource("box")
+
+[node name="Arm" type="MeshInstance3D" parent="NeonSigns/Sign7" unique_id=1301388221]
+transform = Transform3D(1, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0.5, 0, 0)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Light" type="OmniLight3D" parent="NeonSigns/Sign7" unique_id=2062984984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0)
+light_color = Color(0.15, 0.85, 0.95, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="Buzz" type="AudioStreamPlayer3D" parent="NeonSigns/Sign7" unique_id=168796570]
+stream = ExtResource("a_buzz")
+volume_db = -14.0
+unit_size = 4.0
+autoplay = true
+max_distance = 12.0
+
+[node name="Cables" type="Node3D" parent="." unique_id=472743749]
+
+[node name="Cable0" type="MeshInstance3D" parent="Cables" unique_id=1946834259]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 12.394871, 64.093185)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Cable1" type="MeshInstance3D" parent="Cables" unique_id=1884807334]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 11.475086, 167.35153)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Cable2" type="MeshInstance3D" parent="Cables" unique_id=122963352]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 8.5132885, 86.63571)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Cable3" type="MeshInstance3D" parent="Cables" unique_id=1386618184]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 10.153767, 163.42041)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Cable4" type="MeshInstance3D" parent="Cables" unique_id=1654300690]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 7.1697965, 126.57736)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Cable5" type="MeshInstance3D" parent="Cables" unique_id=1615654346]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 12.029583, 43.93464)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="Cable6" type="MeshInstance3D" parent="Cables" unique_id=1239601166]
+transform = Transform3D(26, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 12.288717, 137.23492)
+material_override = SubResource("m_metal")
+mesh = SubResource("box")
+
+[node name="AmbientZone" type="Area3D" parent="." unique_id=209835510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 90)
+script = ExtResource("amb")
+clip = ExtResource("a_amb")
+target_volume = 0.5
+
+[node name="Col" type="CollisionShape3D" parent="AmbientZone" unique_id=1714357573]
+shape = SubResource("amb_shape")
+
+[node name="Player" parent="." unique_id=433779753 instance=ExtResource("player")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.05, 4)
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1491867342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+script = ExtResource("cam")
+target = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=871945648]
+current = true
+fov = 66.0
+far = 400.0
+
+[node name="OutlinePostProcess" type="MeshInstance3D" parent="CameraRig/Camera3D" unique_id=1269352005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+material_override = SubResource("postmat")
+extra_cull_margin = 16384.0
+mesh = SubResource("quad")

@@ -14,7 +14,8 @@ enum MoodPreset {
 	SMOGGY_NOON,
 	HUMID_DUSK,
 	NIGHT_SODIUM,
-	OVERCAST_GREEN
+	OVERCAST_GREEN,
+	NEON_ALLEY
 }
 
 @export var preset: MoodPreset = MoodPreset.HUMID_DUSK
@@ -190,6 +191,27 @@ func _apply_preset(p: MoodPreset) -> void:
 			brightness = 0.98
 			contrast = 1.05
 			saturation = 0.90
+
+		MoodPreset.NEON_ALLEY:
+			fog_color = Color(0.04, 0.08, 0.11)
+			fog_density = 0.085
+			fog_sun_scatter = 0.05
+			fog_aerial_perspective = 0.55
+			ambient_color = Color(0.06, 0.11, 0.14)
+			ambient_energy = 0.45
+			sky_contribution = 0.0
+			background_color = Color(0.02, 0.035, 0.05)
+			background_energy = 0.6
+			sun_color = Color(0.55, 0.7, 0.95)   # faint cool moonlight
+			sun_energy = 0.18
+			sun_rotation_degrees = Vector3(-65, 25, 0)
+			tonemap_mode = Environment.TONE_MAPPER_FILMIC
+			glow_enabled = true
+			glow_intensity = 0.65
+			glow_bloom = 0.45
+			brightness = 1.0
+			contrast = 1.22
+			saturation = 1.18
 
 
 func _apply_render_scale() -> void:

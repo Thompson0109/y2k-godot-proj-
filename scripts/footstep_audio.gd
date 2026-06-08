@@ -52,12 +52,17 @@ func _ready() -> void:
 	_controller = get_parent()
 	if _controller is Node3D:
 		_last_position = (_controller as Node3D).global_position
+		# get_world_3d() lives on Node3D, so we call it on the parent
+		# (this script extends plain Node, which doesn't have it)
 		_space_state = (_controller as Node3D).get_world_3d().direct_space_state
 
 
 func _physics_process(_delta: float) -> void:
 	if _controller == null or not (_controller is Node3D):
 		return
+	# Refresh space state each frame — it can become stale after scene changes
+	if _space_state == null:
+		_space_state = (_controller as Node3D).get_world_3d().direct_space_state
 	var body: Node3D = _controller as Node3D
 	var delta_pos: Vector3 = body.global_position - _last_position
 	delta_pos.y = 0.0
@@ -100,7 +105,7 @@ func play_footstep() -> void:
 
 
 func _detect_surface() -> String:
-	if not (_controller is Node3D):
+	if _space_state == null or not (_controller is Node3D):
 		return default_surface
 	var body: Node3D = _controller as Node3D
 	var from: Vector3 = body.global_position + ray_origin_offset
