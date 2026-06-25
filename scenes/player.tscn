@@ -1,215 +1,67 @@
-[gd_scene format=3 uid="uid://3gnqf6mbyvnk"]
+[gd_scene format=3 uid="uid://3gnqf6mbyvnm"]
 
-[ext_resource type="Script" path="res://scripts/third_person_controller.gd" id="1_ctrl"]
-[ext_resource type="Script" path="res://scripts/footstep_audio.gd" id="2_fs"]
-[ext_resource type="AudioStream" path="res://audio/footstep_concrete_1.wav" id="fs1"]
-[ext_resource type="AudioStream" path="res://audio/footstep_concrete_2.wav" id="fs2"]
-[ext_resource type="AudioStream" path="res://audio/footstep_concrete_3.wav" id="fs3"]
-[ext_resource type="AudioStream" path="res://audio/footstep_concrete_4.wav" id="fs4"]
+[ext_resource type="Script" uid="uid://bwigxrmshjum4" path="res://scripts/third_person_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" uid="uid://dex72p5s0kub2" path="res://scripts/footstep_audio.gd" id="2_fs"]
+[ext_resource type="PackedScene" uid="uid://chx34dp0mgka2" path="res://assets/character/Remy.fbx" id="2_oprun"]
+[ext_resource type="Script" uid="uid://bn57kqlqfsbwd" path="res://scripts/character_setup.gd" id="3_setup"]
+[ext_resource type="Script" uid="uid://ot4iaqhpj4or" path="res://scripts/camera_rig.gd" id="cam_rig"]
+[ext_resource type="AudioStream" uid="uid://bymn6y7edw4ls" path="res://audio/footsteps/dirt_1.wav" id="d1"]
+[ext_resource type="AudioStream" uid="uid://4m6gbbitvt2o" path="res://audio/footsteps/dirt_2.wav" id="d2"]
+[ext_resource type="AudioStream" uid="uid://dy5jsllxjglln" path="res://audio/footsteps/dirt_3.wav" id="d3"]
+[ext_resource type="AudioStream" uid="uid://cgmxnanr4n7a3" path="res://audio/footsteps/dirt_4.wav" id="d4"]
+[ext_resource type="AudioStream" uid="uid://db860mtu5m13b" path="res://audio/footsteps/dirt_5.wav" id="d5"]
+[ext_resource type="AudioStream" uid="uid://bjdc5b8usci86" path="res://audio/footsteps/grass_1.wav" id="g1"]
+[ext_resource type="AudioStream" uid="uid://crg5v0kcqsn2x" path="res://audio/footsteps/grass_2.wav" id="g2"]
+[ext_resource type="AudioStream" uid="uid://brdmamn2p4yqv" path="res://audio/footsteps/grass_3.wav" id="g3"]
+[ext_resource type="AudioStream" uid="uid://bxpbwt6ysi2s" path="res://audio/footsteps/grass_4.wav" id="g4"]
+[ext_resource type="AudioStream" uid="uid://q4ti87f2kk8l" path="res://audio/footsteps/grass_5.wav" id="g5"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.3
 height = 1.8
-radius = 0.32
 
-[sub_resource type="StandardMaterial3D" id="Mat_body"]
-albedo_color = Color(0.3, 0.42, 0.5, 1)
-roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="Mat_head"]
-albedo_color = Color(0.7, 0.6, 0.5, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="Mat_limb"]
-albedo_color = Color(0.22, 0.3, 0.36, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="Mesh_torso"]
-size = Vector3(0.5, 0.7, 0.3)
-
-[sub_resource type="BoxMesh" id="Mesh_head"]
-size = Vector3(0.32, 0.32, 0.32)
-
-[sub_resource type="BoxMesh" id="Mesh_arm"]
-size = Vector3(0.14, 0.6, 0.14)
-
-[sub_resource type="BoxMesh" id="Mesh_leg"]
-size = Vector3(0.18, 0.8, 0.18)
-
-[sub_resource type="Animation" id="Anim_walk"]
-resource_name = "walk"
-length = 0.8
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/Hips/LegL:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.5, 0, 0), Vector3(-0.5, 0, 0), Vector3(0.5, 0, 0), Vector3(-0.5, 0, 0), Vector3(0.5, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/Hips/LegR:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.5, 0, 0), Vector3(0.5, 0, 0), Vector3(-0.5, 0, 0), Vector3(0.5, 0, 0), Vector3(-0.5, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Hips/ArmL:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.4, 0, 0), Vector3(0.4, 0, 0), Vector3(-0.4, 0, 0), Vector3(0.4, 0, 0), Vector3(-0.4, 0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Rig/Hips/ArmR:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.4, 0, 0), Vector3(-0.4, 0, 0), Vector3(0.4, 0, 0), Vector3(-0.4, 0, 0), Vector3(0.4, 0, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Rig/Hips:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0.0, 0), Vector3(0, 0.04, 0), Vector3(0, 0.0, 0), Vector3(0, 0.04, 0), Vector3(0, 0.0, 0)]
-}
-
-[sub_resource type="Animation" id="Anim_idle"]
-resource_name = "idle"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/Hips/ArmL:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.0, 2.0),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.06, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/Hips/ArmR:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.0, 2.0),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.06, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Hips:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.0, 2.0),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.02, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimLib"]
-_data = {
-&"idle": SubResource("Anim_idle"),
-&"walk": SubResource("Anim_walk")
-}
-
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1884738552 node_paths=PackedStringArray("animation_player") groups=["player"]]
 script = ExtResource("1_ctrl")
-animation_player = NodePath("AnimationPlayer")
+animation_player = NodePath("player_model/AnimationPlayer")
+camera_rig = NodePath("CameraRig")
 
-[node name="Collision" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=741345598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010172129, 0.8621954, 0.06590748)
 shape = SubResource("Shape_body")
 
-[node name="Rig" type="Node3D" parent="."]
+[node name="player_model" parent="." unique_id=1013322019 instance=ExtResource("2_oprun")]
+transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0, 0, 0)
 
-[node name="Hips" type="Node3D" parent="Rig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="Skeleton3D" parent="player_model" index="0" unique_id=1848951937]
+bones/17/rotation = Quaternion(0.25189453, -0.059464402, 0.22192542, 0.9400863)
+bones/34/rotation = Quaternion(0.008705135, -0.0008868446, -0.10134756, 0.9948126)
+bones/41/rotation = Quaternion(0.25189725, 0.05946548, -0.22192715, 0.9400852)
 
-[node name="Torso" type="MeshInstance3D" parent="Rig/Hips"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("Mesh_torso")
-material_override = SubResource("Mat_body")
+[node name="Tops" parent="player_model/Skeleton3D" index="1" unique_id=1890560801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08982819, 0.0030776858, 0.012022967)
 
-[node name="Head" type="MeshInstance3D" parent="Rig/Hips"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
-mesh = SubResource("Mesh_head")
-material_override = SubResource("Mat_head")
+[node name="CharacterSetup" type="Node" parent="." unique_id=1771966155 node_paths=PackedStringArray("character_root")]
+script = ExtResource("3_setup")
+character_root = NodePath("../player_model")
+auto_play_idle_for_test = false
 
-[node name="ArmL" type="Node3D" parent="Rig/Hips"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.55, 0)
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1387520657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010172129, -0.037804604, 0.06590748)
 
-[node name="ArmLMesh" type="MeshInstance3D" parent="Rig/Hips/ArmL"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-mesh = SubResource("Mesh_arm")
-material_override = SubResource("Mat_limb")
-
-[node name="ArmR" type="Node3D" parent="Rig/Hips"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.55, 0)
-
-[node name="ArmRMesh" type="MeshInstance3D" parent="Rig/Hips/ArmR"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-mesh = SubResource("Mesh_arm")
-material_override = SubResource("Mat_limb")
-
-[node name="LegL" type="Node3D" parent="Rig/Hips"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0, 0)
-
-[node name="LegLMesh" type="MeshInstance3D" parent="Rig/Hips/LegL"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
-mesh = SubResource("Mesh_leg")
-material_override = SubResource("Mat_limb")
-
-[node name="LegR" type="Node3D" parent="Rig/Hips"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0, 0)
-
-[node name="LegRMesh" type="MeshInstance3D" parent="Rig/Hips/LegR"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
-mesh = SubResource("Mesh_leg")
-material_override = SubResource("Mat_limb")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimLib")
-}
-
-[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="."]
-
-[node name="FootstepAudio" type="Node" parent="."]
+[node name="FootstepAudio" type="Node" parent="." unique_id=1358580496]
 script = ExtResource("2_fs")
 audio_player = NodePath("../FootstepPlayer")
-concrete_clips = [ExtResource("fs1"), ExtResource("fs2"), ExtResource("fs3"), ExtResource("fs4")]
+controller_path = NodePath("..")
+grass_clips = Array[AudioStream]([ExtResource("g1"), ExtResource("g2"), ExtResource("g3"), ExtResource("g4"), ExtResource("g5")])
+dirt_clips = Array[AudioStream]([ExtResource("d1"), ExtResource("d2"), ExtResource("d3"), ExtResource("d4"), ExtResource("d5")])
+default_surface = "dirt"
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=521825674 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5301645, -2.4234734)
+script = ExtResource("cam_rig")
+target = NodePath("..")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1807712137]
+transform = Transform3D(1, 0, 0, 0, 0.9952001, 0.09786082, 0, -0.09786082, 0.9952001, 0, -1.4652199, 3.556316)
+
+[editable path="player_model"]

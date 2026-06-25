@@ -1,0 +1,274 @@
+[gd_scene format=3 uid="uid://y2kroadpaths01"]
+
+[sub_resource type="Curve3D" id="Curve3D_0"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,300.0,2.0,360.0,0,0,0,0,0,0,397.92,2.5,411.9,0,0,0,0,0,0,413.21,3.0,463.8,0,0,0,0,0,0,332.97,3.5,515.7,0,0,0,0,0,0,224.92,4.0,567.59,0,0,0,0,0,0,180.21,4.5,619.49,0,0,0,0,0,0,236.59,5.0,671.39,0,0,0,0,0,0,346.47,5.5,723.29,0,0,0,0,0,0,414.13,6.0,770.0),
+"tilts": PackedFloat32Array(0,0,0,0,0,0,0,0,0)
+}
+point_count = 9
+
+[sub_resource type="Curve3D" id="Curve3D_1"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,600.0,6.0,880.0,0,0,0,0,0,0,656.67,21.0,470.0,0,0,0,0,0,0,713.33,36.0,880.0,0,0,0,0,0,0,770.0,51.0,470.0,0,0,0,0,0,0,826.67,66.0,880.0,0,0,0,0,0,0,883.33,81.0,470.0,0,0,0,0,0,0,940.0,96.0,880.0),
+"tilts": PackedFloat32Array(0,0,0,0,0,0,0)
+}
+point_count = 7
+
+[sub_resource type="Curve3D" id="Curve3D_2"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,414.13,6.0,770.0,0,0,0,0,0,0,600.0,6.0,770.0,0,0,0,0,0,0,600.0,6.0,880.0),
+"tilts": PackedFloat32Array(0,0,0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_3"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,600.0,6.0,880.0,0,0,0,0,0,0,600.0,0.5,894.0,0,0,0,0,0,0,480.0,0.5,894.0),
+"tilts": PackedFloat32Array(0,0,0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_4"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,80,0,0,0,0,0,0,360,0.0,80),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_5"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,120,0,0,0,0,0,0,360,0.0,120),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_6"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,160,0,0,0,0,0,0,360,0.0,160),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_7"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,200,0,0,0,0,0,0,360,0.0,200),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_8"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,240,0,0,0,0,0,0,360,0.0,240),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_9"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,280,0,0,0,0,0,0,360,0.0,280),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_10"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,320,0,0,0,0,0,0,360,0.0,320),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_11"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,120,0.0,80,0,0,0,0,0,0,120,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_12"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,160,0.0,80,0,0,0,0,0,0,160,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_13"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,200,0.0,80,0,0,0,0,0,0,200,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_14"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,240,0.0,80,0,0,0,0,0,0,240,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_15"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,280,0.0,80,0,0,0,0,0,0,280,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_16"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,320,0.0,80,0,0,0,0,0,0,320,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_17"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,360,0.0,80,0,0,0,0,0,0,360,0.0,340),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_18"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,360,0.0,210.0,0,0,0,0,0,0,420,0.0,210.0),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_19"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,460,0.0,210.0,0,0,0,0,0,0,460,0.0,150),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_20"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,478.0,0.0,150.0,0,0,0,0,0,0,476.63,0.0,156.89,0,0,0,0,0,0,472.73,0.0,162.73,0,0,0,0,0,0,466.89,0.0,166.63,0,0,0,0,0,0,460.0,0.0,168.0,0,0,0,0,0,0,453.11,0.0,166.63,0,0,0,0,0,0,447.27,0.0,162.73,0,0,0,0,0,0,443.37,0.0,156.89,0,0,0,0,0,0,442.0,0.0,150.0,0,0,0,0,0,0,443.37,0.0,143.11,0,0,0,0,0,0,447.27,0.0,137.27,0,0,0,0,0,0,453.11,0.0,133.37,0,0,0,0,0,0,460.0,0.0,132.0,0,0,0,0,0,0,466.89,0.0,133.37,0,0,0,0,0,0,472.73,0.0,137.27,0,0,0,0,0,0,476.63,0.0,143.11,0,0,0,0,0,0,478.0,0.0,150.0),
+"tilts": PackedFloat32Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)
+}
+point_count = 17
+
+[sub_resource type="Curve3D" id="Curve3D_21"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,550,0.0,210.0,0,0,0,0,0,0,550,0.0,140),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_22"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,568.0,0.0,140.0,0,0,0,0,0,0,566.63,0.0,146.89,0,0,0,0,0,0,562.73,0.0,152.73,0,0,0,0,0,0,556.89,0.0,156.63,0,0,0,0,0,0,550.0,0.0,158.0,0,0,0,0,0,0,543.11,0.0,156.63,0,0,0,0,0,0,537.27,0.0,152.73,0,0,0,0,0,0,533.37,0.0,146.89,0,0,0,0,0,0,532.0,0.0,140.0,0,0,0,0,0,0,533.37,0.0,133.11,0,0,0,0,0,0,537.27,0.0,127.27,0,0,0,0,0,0,543.11,0.0,123.37,0,0,0,0,0,0,550.0,0.0,122.0,0,0,0,0,0,0,556.89,0.0,123.37,0,0,0,0,0,0,562.73,0.0,127.27,0,0,0,0,0,0,566.63,0.0,133.11,0,0,0,0,0,0,568.0,0.0,140.0),
+"tilts": PackedFloat32Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)
+}
+point_count = 17
+
+[sub_resource type="Curve3D" id="Curve3D_23"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,470,0.0,210.0,0,0,0,0,0,0,470,0.0,250),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_24"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,488.0,0.0,250.0,0,0,0,0,0,0,486.63,0.0,256.89,0,0,0,0,0,0,482.73,0.0,262.73,0,0,0,0,0,0,476.89,0.0,266.63,0,0,0,0,0,0,470.0,0.0,268.0,0,0,0,0,0,0,463.11,0.0,266.63,0,0,0,0,0,0,457.27,0.0,262.73,0,0,0,0,0,0,453.37,0.0,256.89,0,0,0,0,0,0,452.0,0.0,250.0,0,0,0,0,0,0,453.37,0.0,243.11,0,0,0,0,0,0,457.27,0.0,237.27,0,0,0,0,0,0,463.11,0.0,233.37,0,0,0,0,0,0,470.0,0.0,232.0,0,0,0,0,0,0,476.89,0.0,233.37,0,0,0,0,0,0,482.73,0.0,237.27,0,0,0,0,0,0,486.63,0.0,243.11,0,0,0,0,0,0,488.0,0.0,250.0),
+"tilts": PackedFloat32Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)
+}
+point_count = 17
+
+[sub_resource type="Curve3D" id="Curve3D_25"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,570,0.0,210.0,0,0,0,0,0,0,570,0.0,255),
+"tilts": PackedFloat32Array(0,0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_26"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,588.0,0.0,255.0,0,0,0,0,0,0,586.63,0.0,261.89,0,0,0,0,0,0,582.73,0.0,267.73,0,0,0,0,0,0,576.89,0.0,271.63,0,0,0,0,0,0,570.0,0.0,273.0,0,0,0,0,0,0,563.11,0.0,271.63,0,0,0,0,0,0,557.27,0.0,267.73,0,0,0,0,0,0,553.37,0.0,261.89,0,0,0,0,0,0,552.0,0.0,255.0,0,0,0,0,0,0,553.37,0.0,248.11,0,0,0,0,0,0,557.27,0.0,242.27,0,0,0,0,0,0,563.11,0.0,238.37,0,0,0,0,0,0,570.0,0.0,237.0,0,0,0,0,0,0,576.89,0.0,238.37,0,0,0,0,0,0,582.73,0.0,242.27,0,0,0,0,0,0,586.63,0.0,248.11,0,0,0,0,0,0,588.0,0.0,255.0),
+"tilts": PackedFloat32Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)
+}
+point_count = 17
+
+[node name="RoadPaths" type="Node3D"]
+
+[node name="Forest_Path" type="Path3D" parent="."]
+curve = SubResource("Curve3D_0")
+
+[node name="Mountain_Switchback" type="Path3D" parent="."]
+curve = SubResource("Curve3D_1")
+
+[node name="Connector_ForestMtn" type="Path3D" parent="."]
+curve = SubResource("Curve3D_2")
+
+[node name="Connector_MtnWater" type="Path3D" parent="."]
+curve = SubResource("Curve3D_3")
+
+[node name="City_Ave_0" type="Path3D" parent="."]
+curve = SubResource("Curve3D_4")
+
+[node name="City_Ave_1" type="Path3D" parent="."]
+curve = SubResource("Curve3D_5")
+
+[node name="City_Ave_2" type="Path3D" parent="."]
+curve = SubResource("Curve3D_6")
+
+[node name="City_Ave_3" type="Path3D" parent="."]
+curve = SubResource("Curve3D_7")
+
+[node name="City_Ave_4" type="Path3D" parent="."]
+curve = SubResource("Curve3D_8")
+
+[node name="City_Ave_5" type="Path3D" parent="."]
+curve = SubResource("Curve3D_9")
+
+[node name="City_Ave_6" type="Path3D" parent="."]
+curve = SubResource("Curve3D_10")
+
+[node name="City_St_0" type="Path3D" parent="."]
+curve = SubResource("Curve3D_11")
+
+[node name="City_St_1" type="Path3D" parent="."]
+curve = SubResource("Curve3D_12")
+
+[node name="City_St_2" type="Path3D" parent="."]
+curve = SubResource("Curve3D_13")
+
+[node name="City_St_3" type="Path3D" parent="."]
+curve = SubResource("Curve3D_14")
+
+[node name="City_St_4" type="Path3D" parent="."]
+curve = SubResource("Curve3D_15")
+
+[node name="City_St_5" type="Path3D" parent="."]
+curve = SubResource("Curve3D_16")
+
+[node name="City_St_6" type="Path3D" parent="."]
+curve = SubResource("Curve3D_17")
+
+[node name="Sub_Collector" type="Path3D" parent="."]
+curve = SubResource("Curve3D_18")
+
+[node name="Sub_Stub_0" type="Path3D" parent="."]
+curve = SubResource("Curve3D_19")
+
+[node name="Sub_Loop_0" type="Path3D" parent="."]
+curve = SubResource("Curve3D_20")
+
+[node name="Sub_Stub_1" type="Path3D" parent="."]
+curve = SubResource("Curve3D_21")
+
+[node name="Sub_Loop_1" type="Path3D" parent="."]
+curve = SubResource("Curve3D_22")
+
+[node name="Sub_Stub_2" type="Path3D" parent="."]
+curve = SubResource("Curve3D_23")
+
+[node name="Sub_Loop_2" type="Path3D" parent="."]
+curve = SubResource("Curve3D_24")
+
+[node name="Sub_Stub_3" type="Path3D" parent="."]
+curve = SubResource("Curve3D_25")
+
+[node name="Sub_Loop_3" type="Path3D" parent="."]
+curve = SubResource("Curve3D_26")
+

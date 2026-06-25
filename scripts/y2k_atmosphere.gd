@@ -48,6 +48,8 @@ enum MoodPreset {
 ## Era note: bloom existed but was crude. Keep it subtle — under 0.5.
 @export_range(0.0, 2.0) var glow_intensity: float = 0.4
 @export_range(0.0, 2.0) var glow_bloom: float = 0.25
+## Pixels brighter than this bloom. Lower = neon glows more readily.
+@export_range(0.0, 2.0) var glow_hdr_threshold: float = 0.9
 
 @export_group("Color Adjustments")
 @export var adjustments_enabled: bool = true
@@ -110,7 +112,8 @@ func apply_atmosphere() -> void:
 	env.glow_enabled = glow_enabled
 	env.glow_intensity = glow_intensity
 	env.glow_bloom = glow_bloom
-	env.glow_hdr_threshold = 1.0
+	env.glow_hdr_threshold = glow_hdr_threshold
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
 
 	# Color adjustments
 	env.adjustment_enabled = adjustments_enabled
@@ -193,25 +196,26 @@ func _apply_preset(p: MoodPreset) -> void:
 			saturation = 0.90
 
 		MoodPreset.NEON_ALLEY:
-			fog_color = Color(0.04, 0.08, 0.11)
-			fog_density = 0.085
+			fog_color = Color(0.05, 0.09, 0.13)
+			fog_density = 0.028
 			fog_sun_scatter = 0.05
-			fog_aerial_perspective = 0.55
-			ambient_color = Color(0.06, 0.11, 0.14)
-			ambient_energy = 0.45
+			fog_aerial_perspective = 0.5
+			ambient_color = Color(0.07, 0.12, 0.16)
+			ambient_energy = 0.5
 			sky_contribution = 0.0
-			background_color = Color(0.02, 0.035, 0.05)
+			background_color = Color(0.02, 0.04, 0.06)
 			background_energy = 0.6
 			sun_color = Color(0.55, 0.7, 0.95)   # faint cool moonlight
-			sun_energy = 0.18
+			sun_energy = 0.2
 			sun_rotation_degrees = Vector3(-65, 25, 0)
 			tonemap_mode = Environment.TONE_MAPPER_FILMIC
 			glow_enabled = true
-			glow_intensity = 0.65
-			glow_bloom = 0.45
+			glow_intensity = 0.9
+			glow_bloom = 0.25
+			glow_hdr_threshold = 0.7
 			brightness = 1.0
-			contrast = 1.22
-			saturation = 1.18
+			contrast = 1.18
+			saturation = 1.2
 
 
 func _apply_render_scale() -> void:

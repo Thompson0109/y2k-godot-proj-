@@ -194,7 +194,7 @@ func _facade_trim(side: int, inner_x: float, z: float, floors: int) -> void:
 	var proud := side * 0.1
 	# Two vertical trims at the segment edges
 	for edge in [-1, 1]:
-		var tz := z + edge * (segment_length * 0.5 - 0.2)
+		var tz: float = z + edge * (segment_length * 0.5 - 0.2)
 		_box(_root, Vector3(inner_x + proud, h * 0.5, tz),
 			Vector3(0.2, h, 0.25), _surf(C_TRIM, 0.85))
 
@@ -212,7 +212,7 @@ func _fire_escape(side: int, inner_x: float, z: float, floors: int) -> void:
 	var out := side * 1.1                         # how far it sticks out
 	var plat_x := inner_x + out
 	var plat_len := segment_length * 0.55
-	var top := min(floors, 6)
+	var top: int = min(floors, 6)
 
 	var prev_z := z
 	for f in range(1, top):
